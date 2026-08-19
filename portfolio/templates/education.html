@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body %}
+ 
+  
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .education-section {
+      padding: 80px 0;
+    }
+
+    .edu-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transition: 0.3s ease-in-out;
+      height: 100%;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .edu-logo {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    h2 span {
+      color: #0d6efd;
+    }
+
+    .edu-year {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+  </style>
+
+
+  <!-- Education Section -->
+  <section class="education-section container">
+    <div class="row mb-5">
+      <div class="col text-center">
+        <h2 class="fw-bold">My <span>Education</span></h2>
+        <p class="text-muted mt-3">
+          My academic background that supports my journey as a
+          Django, Python, AI & Machine Learning developer.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- United Technical College -->
+      <div class="col-md-6">
+        <div class="edu-card text-center">
+          <!-- Replace this image with official United Technical College logo -->
+          <img
+            src="{% static 'images/university.png' %}"
+            alt="United Technical College Logo"
+            class="edu-logo"
+          >
+
+          <h5 class="fw-bold">Bachelor Level – 5th Semester</h5>
+          <p class="mb-1">United Technical College</p>
+          <p class="edu-year">Bharatpur, Nepal</p>
+
+          <p class="text-muted mt-3">
+            Currently studying in the <strong>5th Semester</strong>,
+            focusing on programming, software development,
+            and modern computing technologies.
+          </p>
+        </div>
+      </div>
+
+      <!-- Gurukul College -->
+      <div class="col-md-6">
+        <div class="edu-card text-center">
+          <!-- Replace this image with official Gurukul College logo -->
+          <img
+            src="{% static 'images/scl.jpg' %}"
+            alt="Gurukul College Logo"
+            class="edu-logo"
+          >
+
+          <h5 class="fw-bold">+2 (Higher Secondary Education)</h5>
+          <p class="mb-1">Gurukul College</p>
+          <p class="edu-year">Bharatpur, Nepal</p>
+
+          <p class="text-muted mt-3">
+            Completed +2 education with a strong foundation
+            in mathematics, science, and analytical thinking.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Simple hover border effect
+    document.querySelectorAll('.edu-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.border = '2px solid #0d6efd';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.border = 'none';
+      });
+    });
+  </script>
+
+
+
+{% endblock %}

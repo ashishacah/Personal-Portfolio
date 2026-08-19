@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load static %}
+        {% block body %}
+ <style>
+        /* ====== CSS START ====== */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        header h1 { font-size: 2.5rem; margin: 0; }
+        header p { font-size: 1.1rem; margin-top: 10px; color: #e0e0e0; }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        .project-card {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .project-card:hover { transform: translateY(-5px); }
+
+        .project-thumbnail {
+            flex: 1 1 200px;
+            max-width: 300px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            flex: 2 1 400px;
+            padding: 20px;
+        }
+
+        .project-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 10px; }
+        .project-desc { margin-bottom: 15px; line-height: 1.5; }
+
+        .project-btn {
+            padding: 10px 15px;
+            background-color: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .project-btn:hover { background-color: #0b47d1; }
+
+        @media(max-width: 768px){
+            .project-card { flex-direction: column; align-items: center; }
+            .project-thumbnail { width: 100%; height: auto; }
+            .project-info { text-align: center; }
+        }
+        /* ====== CSS END ====== */
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My Projects</h1>
+    <p>A showcase of my work with thumbnails and interactive demos</p>
+</header>
+
+
+
+<div class="container">
+    {% for project in projects %}
+    <div class="project-card">
+        <a href="{% static project.thumbnail %}" class="project-thumb-link" target="_blank" rel="noopener noreferrer">
+            <img src="{% static project.thumbnail %}" alt="{{ project.title }} Thumbnail" class="project-thumbnail" data-full="{% static project.thumbnail %}">
+        </a>
+        <div class="project-info">
+            <div class="project-title">{{ project.title }}</div>
+            <div class="project-desc">{{ project.desc }}</div>
+            <a href="{{ project.link }}" class="project-btn" target="_blank">Open {{ project.title }}</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    // Lightbox/modal for full-size images
+    (function(){
+        // create modal element
+        const modal = document.createElement('div');
+        modal.id = 'imageModal';
+        modal.style.cssText = '\n            position: fixed; top:0; left:0; width:100%; height:100%; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,0.8); z-index:2000; padding:20px;\n        ';
+        const img = document.createElement('img');
+        img.style.maxWidth = '96%'; img.style.maxHeight = '96%'; img.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)'; img.style.borderRadius = '6px';
+        modal.appendChild(img);
+        modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.style.display='none'; });
+        document.body.appendChild(modal);
+
+        document.addEventListener('click', (e)=>{
+            const target = e.target.closest('.project-thumbnail');
+            if(!target) return;
+            e.preventDefault();
+            const full = target.getAttribute('data-full');
+            if(full){ img.src = full; modal.style.display = 'flex'; }
+        });
+    })();
+
+    // ====== JS START ======
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log("Django projects page loaded with {{ projects|length }} projects.");
+
+        // Example: Highlight first project card
+        const firstCard = document.querySelector('.project-card');
+        if (firstCard) {
+            firstCard.style.border = "2px solid #2575fc";
+        }
+    });
+    // ====== JS END ======
+</script>
+
+{% endblock %}

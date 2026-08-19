@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Me</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            height: 100%;
+        }
+
+        .info-box h4 {
+            margin-bottom: 15px;
+        }
+        .social-item {
+    text-decoration: none;
+    color: white;
+}
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.15);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .social-item:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(5px);
+        }
+
+        .social-item i {
+            font-size: 18px;
+        }
+
+        .why-contact li {
+            margin-bottom: 8px;
+        }
+
+        #copy-msg {
+            font-size: 13px;
+            margin-top: 8px;
+            color: #d1ffd6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5 mb-5">
+    <div class="row g-4">
+
+        <!-- LEFT: CONTACT FORM -->
+        <div class="col-md-6">
+            <div class="contact-box">
+                <h3 class="mb-3">Send Me a Message</h3>
+                <p class="text-muted">
+                    Feel free to reach out for collaboration, project ideas,
+                    or any technical help. I usually respond within 24 hours.
+                </p>
+
+                {% if success %}
+                <div class="alert alert-success">
+                    Your message has been sent successfully!
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="Your Gmail" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <textarea name="message" class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- RIGHT: INFO & SOCIAL LINKS -->
+        <div class="col-md-6">
+            <div class="info-box">
+                <h3>Why Contact Me?</h3>
+                <ul class="why-contact">
+                    <li>✔ Project collaboration & development</li>
+                    <li>✔ Django, backend & full-stack support</li>
+                    <li>✔ Student projects & guidance</li>
+                    <li>✔ Technical discussions & ideas</li>
+                </ul>
+
+                <h4 class="mt-4">Get in Touch</h4> 
+<a href="https://facebook.com/ashish.acharya.16752" target="_blank" class="social-item">
+    <i class="fab fa-facebook-f"></i>
+    facebook.com/ashish.acharya.16752
+</a>
+
+<a href="https://github.com/ashishacah" target="_blank" class="social-item">
+    <i class="fab fa-github"></i>
+    github.com/ashishacah
+</a>
+
+<a href="https://instagram.com/ashish.acharya.16752" target="_blank" class="social-item">
+    <i class="fab fa-instagram"></i>
+    instagram.com/ashish.acharya.16752
+</a>
+
+                <a href="tel:+9761732318" class="social-item">
+             <i class="fas fa-phone"></i>
+             +977-9761732318
+              </a>
+
+                <div id="copy-msg"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function copyPhone() {
+        navigator.clipboard.writeText("+977-9761732318");
+        document.getElementById("copy-msg").innerText = "📞 Phone number copied!";
+    }
+</script>
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

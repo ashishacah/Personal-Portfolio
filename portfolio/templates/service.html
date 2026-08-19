@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+        {% block body %}
+
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .services-section {
+      padding: 80px 0;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transition: 0.3s ease-in-out;
+      height: 100%;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .service-img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    h2 span {
+      color: #0d6efd;
+    }
+
+    .service-title {
+      font-weight: 600;
+      margin-top: 10px;
+    }
+  </style>
+
+
+  <!-- Services Section -->
+  <section class="services-section container">
+    <div class="row mb-5">
+      <div class="col text-center">
+        <h2 class="fw-bold">My <span>Services</span></h2>
+        <p class="text-muted mt-3">
+          I provide complete web development solutions
+          from modern frontend design to powerful backend systems.
+        </p>
+      </div>
+    </div>
+
+    <!-- Frontend Services -->
+    <div class="row mb-4">
+      <div class="col text-center">
+        <h4 class="fw-bold text-primary">Frontend Development</h4>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" class="service-img" alt="HTML">
+          <h5 class="service-title">HTML5</h5>
+          <p class="text-muted">
+            Clean, semantic, and SEO-friendly page structures.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" class="service-img" alt="CSS">
+          <h5 class="service-title">CSS3</h5>
+          <p class="text-muted">
+            Responsive layouts, animations, and modern UI styling.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" class="service-img" alt="JavaScript">
+          <h5 class="service-title">JavaScript</h5>
+          <p class="text-muted">
+            Interactive UI, dynamic content, and client-side logic.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" class="service-img" alt="Bootstrap">
+          <h5 class="service-title">Bootstrap</h5>
+          <p class="text-muted">
+            Mobile-first, responsive, and fast UI development.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backend Services -->
+    <div class="row mb-4">
+      <div class="col text-center">
+        <h4 class="fw-bold text-primary">Backend Development</h4>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" class="service-img" alt="Python">
+          <h5 class="service-title">Python</h5>
+          <p class="text-muted">
+            Robust backend logic, automation, and server-side processing.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/919/919837.png" class="service-img" alt="Django">
+          <h5 class="service-title">Django Framework</h5>
+          <p class="text-muted">
+            Secure, scalable web applications & REST APIs.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png" class="service-img" alt="API">
+          <h5 class="service-title">REST APIs</h5>
+          <p class="text-muted">
+            API development, backend integration & data handling.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Bootstrap JS -->
+
+
+  <script>
+    // Hover border effect
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.border = '2px solid #0d6efd';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.border = 'none';
+      });
+    });
+  </script>
+
+
+
+        {% endblock %}

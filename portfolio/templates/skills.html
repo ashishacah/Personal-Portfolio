@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body %}
+
+  
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .skills-section {
+      padding: 80px 0;
+    }
+
+    .skills-frame {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      height: 100%;
+      transition: 0.3s;
+    }
+
+    .skills-frame:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .skill-list li {
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .cert-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .cert-img:hover {
+      transform: scale(1.03);
+    }
+
+    h2 span {
+      color: #0d6efd;
+    }
+  </style>
+
+
+  <!-- Skills Section -->
+  <section class="skills-section container">
+    <div class="row mb-5">
+      <div class="col text-center">
+        <h2 class="fw-bold">My <span>Skills</span></h2>
+        <p class="text-muted mt-3">
+          Technical expertise supported by verified training and certifications.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Frontend Frame -->
+      <div class="col-md-6">
+        <div class="skills-frame">
+          <h4 class="fw-bold text-primary">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt="Frontend" style="width:36px;height:36px;vertical-align:middle;margin-right:8px;">
+            Frontend Development
+          </h4>
+          <p class="text-muted">
+            Technologies used for building responsive and interactive user interfaces.
+          </p>
+
+          <ul class="skill-list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Bootstrap</li>
+          </ul>
+
+          <!-- Frontend Certificate -->
+          <h6 class="mt-4">Training Certificate</h6>
+          <p class="text-muted mb-2">United Tech Club</p>
+
+          <!-- Replace with your actual certificate image -->
+          <img
+            src="https://via.placeholder.com/600x400?text=Frontend+Certificate"
+            alt="Frontend Certificate"
+            class="cert-img"
+            onclick="openCert('certificates/frontend-certificate.jpg')"
+          >
+        </div>
+      </div>
+
+      <!-- Backend Frame -->
+      <div class="col-md-6">
+        <div class="skills-frame">
+          <h4 class="fw-bold text-primary">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Backend" style="width:36px;height:36px;vertical-align:middle;margin-right:8px;">
+            Backend Development
+          </h4>
+          <p class="text-muted">
+            Server-side development and database-driven applications.
+          </p>
+
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>Django Framework</li>
+            <li>REST APIs</li>
+            <li>Database Management</li>
+          </ul>
+
+          <!-- Backend Certificate -->
+          <h6 class="mt-4">Training Certificate</h6>
+          <p class="text-muted mb-2">Microsoft Azure</p>
+
+          <!-- Replace with your actual certificate image -->
+          <img
+            src="https://via.placeholder.com/600x400?text=Python+Django+Certificate"
+            alt="Backend Certificate"
+            class="cert-img"
+            onclick="openCert('certificates/backend-certificate.jpg')"
+          >
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+ 
+  <script>
+    function openCert(path) {
+      window.open(path, '_blank');
+    }
+  </script>
+
+
+
+{% endblock %}
